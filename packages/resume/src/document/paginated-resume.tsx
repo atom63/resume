@@ -12,6 +12,7 @@ import { BLOCK_GAP_PX, CONTENT_WIDTH_PX, PAGE, USABLE_HEIGHT_PX } from '../geome
 import { type Block, type ColumnKey, packIntoPages } from '../pagination/pagination'
 import { Columns, Footer, Header, Main, Sidebar } from './components'
 import { usePaginationReport, useResumeFontFamily } from './pagination-context'
+import '../styles/tokens.css'
 import '../styles/document.css'
 
 type Columned = Record<ColumnKey, ReactNode[]>

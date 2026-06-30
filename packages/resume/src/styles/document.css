@@ -1,38 +1,10 @@
 /*
- * Resume & CV document design tokens — the single source of truth for the
- * typographic system shared by both documents. Change a token here to restyle
- * the resume and the CV together; the React primitives only compose these.
- *
- * Print-fixed by design: sizes are absolute px for PDF fidelity, independent of
- * the OS typography-scale setting. The font *family* is inherited (so the doc
- * follows the OS font), which is why pagination still re-measures on font change.
- *
- * NOTE: --doc-block-gap must stay in sync with BLOCK_GAP_PX in paginated-resume.tsx
- * (the packer needs the numeric gap to compute page breaks).
+ * Resume & CV document layout + type primitives. These classes only COMPOSE the
+ * design tokens — the token vocabulary itself (the paper and doc custom
+ * properties) lives in tokens.css (imported separately, or together via
+ * styles.css). Keep this file token-free so consumers can adopt just the tokens,
+ * or restyle without forking these classes.
  */
-[data-resume-document] {
-  /* Layout */
-  --doc-meta-col: 11rem; /* left meta/label column (header name, section label, year|role) */
-  --doc-resume-cols: 1fr 2fr; /* resume sidebar | main split */
-  --doc-col-gap: 0.75rem; /* gap between the meta column and content */
-  --doc-col-pad: 1.5rem; /* resume two-column inner gutter */
-  --doc-block-gap: 0.375rem; /* between blocks within a column (== BLOCK_GAP_PX) */
-  --doc-section-gap: 0.5rem; /* space above a section */
-  --doc-group-gap: 0.125rem; /* within a tight group (title + meta line) */
-
-  /* Type */
-  --doc-text: 10px;
-  --doc-text-xs: 8px;
-  --doc-leading: 1.4;
-  --doc-leading-heading: 1.5;
-
-  /* Ink (on the white page) */
-  --doc-ink: #000; /* headings, strong */
-  --doc-ink-body: #404040; /* body copy (neutral-700) */
-  --doc-ink-muted: #737373; /* meta / labels (neutral-500) */
-  --doc-ink-faint: #a3a3a3; /* footer, faint detail (neutral-400) */
-  --doc-rule: #d4d4d4; /* dividers (neutral-300) */
-}
 
 /* Layout primitives */
 .doc-meta-grid {
