@@ -1,0 +1,37 @@
+/* Harness-only chrome (the dev toggle bar). Not part of the shipped template. */
+.starter-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  background: #18181b;
+  color: #fafafa;
+  font:
+    13px/1.2 system-ui,
+    sans-serif;
+}
+.starter-bar-label {
+  opacity: 0.55;
+  font-weight: 600;
+}
+.starter-seg {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  background: #27272a;
+  border-radius: 6px;
+}
+.starter-seg-btn {
+  appearance: none;
+  border: 0;
+  border-radius: 4px;
+  padding: 3px 10px;
+  background: transparent;
+  color: #a1a1aa;
+  cursor: pointer;
+  text-transform: capitalize;
+}
+.starter-seg-btn[data-active='true'] {
+  background: #fafafa;
+  color: #18181b;
+}

@@ -1,0 +1,29 @@
+{
+  "name": "@atom63/resume-starter",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Dev harness for the create-resume template — renders the template's own resume.mdx/cv.mdx against the workspace @atom63/resume for live design iteration. Not published.",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json"
+  },
+  "dependencies": {
+    "@atom63/resume": "workspace:*",
+    "@mdx-js/react": "^3.1.1",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@atom63/tsconfig": "workspace:*",
+    "@mdx-js/rollup": "^3.1.1",
+    "@types/react": "^19.1.13",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^4.7.0",
+    "remark-frontmatter": "^5.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-mdx-frontmatter": "^5.2.0",
+    "typescript": "~5.8.3",
+    "vite": "^7.1.5"
+  }
+}
