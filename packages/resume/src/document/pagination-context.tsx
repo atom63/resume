@@ -8,3 +8,7 @@ export function usePaginationReport(): (pageCount: number) => void {
   const report = useContext(PaginationReportContext)
   return report ?? (() => {})
 }
+
+/** Optional font-family hint — changes trigger re-measure/re-pagination. */
+export const ResumeFontFamilyContext = createContext<string | undefined>(undefined)
+export const useResumeFontFamily = () => useContext(ResumeFontFamilyContext)
