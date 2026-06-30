@@ -1,0 +1,64 @@
+/* Screen preview — keep letter layout stable on mobile browsers. */
+#resume-print-target,
+#resume-print-target * {
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+
+[data-resume-scale-root] {
+  transform-origin: top left;
+}
+
+[data-slot="scroll-area-viewport"][data-pan-active] {
+  background-color: color-mix(in oklch, var(--muted) 42%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="scroll-area-viewport"][data-pan-active] {
+    transition: none;
+  }
+}
+
+#resume-print-target a,
+#resume-print-target button {
+  touch-action: manipulation;
+}
+
+@media print {
+  /* Body children are hidden/restored via JS (beforeprint/afterprint)
+     to preserve <style>/<link>/<script> tags. */
+
+  /* Hard isolation: while the resume's print clone exists, hide every other
+     direct body child (other app windows, stray clones) regardless of JS
+     hide-ordering across apps. Scoped to the clone's presence so it never
+     affects another app's print. */
+  body:has(#resume-print-clone) > :not(#resume-print-clone) {
+    display: none !important;
+  }
+
+  /* The clone is a plain wrapper around the engine's real 8.5x11 page frames
+     (a direct child of body — no positioning needed). */
+  #resume-print-clone {
+    color: black !important;
+    background: white !important;
+  }
+
+  /* Frames stack with a screen-only gap; remove it so each maps 1:1 to a page. */
+  #resume-print-clone > div {
+    gap: 0 !important;
+  }
+
+  [data-resume-page] {
+    box-shadow: none !important;
+    break-after: page;
+    break-inside: avoid;
+  }
+  [data-resume-page]:last-child {
+    break-after: auto;
+  }
+
+  @page {
+    size: letter;
+    margin: 0;
+  }
+}
