@@ -13,11 +13,21 @@ import { defineConfig } from 'vite'
 const templateSrc = fileURLToPath(
   new URL('../../packages/create-resume/templates/resume/src', import.meta.url),
 )
+const resumePkgSrc = fileURLToPath(new URL('../../packages/resume/src', import.meta.url))
+const resumeEntry = fileURLToPath(new URL('../../packages/resume/src/index.ts', import.meta.url))
 const appRoot = fileURLToPath(new URL('.', import.meta.url))
 
 export default defineConfig({
-  resolve: { alias: { '@template': templateSrc } },
-  server: { fs: { allow: [appRoot, templateSrc] } },
+  resolve: {
+    alias: [
+      { find: '@template', replacement: templateSrc },
+      // Render the package from SOURCE so component (.tsx) edits hot-reload too.
+      // Exact match only ($-anchored) so subpaths like `@atom63/resume/styles`
+      // still resolve via the package exports (already source CSS).
+      { find: /^@atom63\/resume$/, replacement: resumeEntry },
+    ],
+  },
+  server: { fs: { allow: [appRoot, templateSrc, resumePkgSrc] } },
   plugins: [
     {
       enforce: 'pre',
