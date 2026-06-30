@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react'
+import type { ComponentType, ReactNode } from 'react'
 
 export interface ResumeViewerProps {
   /** Compiled MDX component for the document (rendered as <Content />). */
@@ -17,4 +17,16 @@ export interface ResumeViewerProps {
   onError?: (error: unknown) => void
   /** Extra className on the root element. */
   className?: string
+  /**
+   * Host content injected at the START of the toolbar, before the page count.
+   * Use this to add e.g. a document-variant toggle without re-implementing the
+   * viewport. Optional and backward-compatible.
+   */
+  toolbarStart?: ReactNode
+  /**
+   * Host content injected at the END of the toolbar, after the built-in
+   * controls. Use this to add e.g. a "view source" button. Optional and
+   * backward-compatible.
+   */
+  toolbarEnd?: ReactNode
 }
