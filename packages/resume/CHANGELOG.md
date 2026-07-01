@@ -2,6 +2,14 @@
 
 All notable changes to `@atom63/resume`. Versions are `0.x` — the API may shift before `1.0`.
 
+## 0.2.2
+
+- **Fix: final oversized blocks no longer create a trailing blank page.**
+- **Fix: custom MDX components now merge over the defaults.** Consumers can pass
+  `components={{ SkillBar }}` without spreading the built-in resume components.
+- **Fix: dev write-back always restores the file watcher** and returns JSON for
+  write failures instead of leaving the watcher unregistered.
+
 ## 0.2.1
 
 Standalone-rendering fixes. If you saw oversized, off-center pages or loose
