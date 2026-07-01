@@ -1,4 +1,5 @@
 import { fileURLToPath } from 'node:url'
+import { mdxRawPlugin } from '@atom63/resume/vite'
 import mdx from '@mdx-js/rollup'
 import react from '@vitejs/plugin-react'
 import remarkFrontmatter from 'remark-frontmatter'
@@ -29,6 +30,7 @@ export default defineConfig({
   },
   server: { fs: { allow: [appRoot, templateSrc, resumePkgSrc] } },
   plugins: [
+    mdxRawPlugin(),
     {
       enforce: 'pre',
       ...mdx({

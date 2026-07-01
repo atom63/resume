@@ -3,14 +3,17 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Dev harness for the create-resume template — renders the template's own resume.mdx/cv.mdx against the workspace @atom63/resume for live design iteration. Not published.",
+  "description": "Live @atom63/resume chrome for editing MDX locally in the browser and exporting a PDF-ready preview. Not published.",
   "scripts": {
     "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run",
     "typecheck": "tsc --noEmit -p tsconfig.app.json"
   },
   "dependencies": {
     "@atom63/resume": "workspace:*",
     "@mdx-js/react": "^3.1.1",
+    "lucide-react": "^1.18.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1"
   },
@@ -24,6 +27,7 @@
     "remark-gfm": "^4.0.1",
     "remark-mdx-frontmatter": "^5.2.0",
     "typescript": "~5.8.3",
-    "vite": "^7.1.5"
+    "vite": "^7.1.5",
+    "vitest": "4.1.8"
   }
 }
