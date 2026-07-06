@@ -306,4 +306,4 @@ async function main() {
 
 await main()
 
-export { parseArgs, packageNameFromProjectName }
+export { packageNameFromProjectName, parseArgs }
