@@ -48,9 +48,9 @@
   "devDependencies": {
     "@atom63/biome-config": "workspace:*",
     "@atom63/tsconfig": "workspace:*",
-    "@biomejs/biome": "2.5.2",
+    "@biomejs/biome": "catalog:",
     "@types/node": "^26.1.1",
     "tsup": "^8.3.5",
-    "typescript": "~5.8.3"
+    "typescript": "catalog:"
   }
 }
