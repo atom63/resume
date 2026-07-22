@@ -4,14 +4,14 @@ import { createRoot } from 'react-dom/client'
 // then the harness chrome — exactly the order the shipped template uses.
 import '@atom63/resume/styles'
 import '@template/index.css'
-import './starter.css'
 import { App } from './app'
+import './starter.css'
 
 const root = document.getElementById('root')
 if (root) {
   createRoot(root).render(
     <StrictMode>
       <App />
-    </StrictMode>,
+    </StrictMode>
   )
 }

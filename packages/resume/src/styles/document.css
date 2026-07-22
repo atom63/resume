@@ -180,7 +180,7 @@
   text-indent: -0.85em;
 }
 .doc-list > li::before {
-  content: "•";
+  content: '•';
   margin-right: 0.4em;
 }
 .doc-em {

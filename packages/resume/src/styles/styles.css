@@ -4,6 +4,6 @@
  * viewer chrome. Import this once in your app:  import '@atom63/resume/styles'
  * Adopt only the tokens instead via:            import '@atom63/resume/tokens'
  */
-@import "./tokens.css";
-@import "./document.css";
-@import "./viewer.css";
+@import './tokens.css';
+@import './document.css';
+@import './viewer.css';

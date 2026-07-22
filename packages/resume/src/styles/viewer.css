@@ -184,13 +184,13 @@
   color: #000;
 }
 
-[data-slot="scroll-area-viewport"][data-pan-active],
+[data-slot='scroll-area-viewport'][data-pan-active],
 .resume-viewer-scroll[data-pan-active] {
   background-color: color-mix(in oklch, var(--muted) 42%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-slot="scroll-area-viewport"][data-pan-active],
+  [data-slot='scroll-area-viewport'][data-pan-active],
   .resume-viewer-scroll[data-pan-active] {
     transition: none;
   }

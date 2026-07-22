@@ -105,7 +105,7 @@ export function PaginatedResume({ children }: { children: ReactNode }) {
 
   // contentKey is the intentional re-measure trigger: a change in font family /
   // block counts must force a fresh measure even though it isn't read in the body.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: deliberate re-run trigger
+  // deliberate re-run trigger
   useLayoutEffect(() => {
     const root = measureRef.current
     if (!root) return

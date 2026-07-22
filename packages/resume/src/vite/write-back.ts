@@ -1,4 +1,5 @@
 import { writeFile } from 'node:fs/promises'
+import type { IncomingMessage, ServerResponse } from 'node:http'
 import { isAbsolute, relative, resolve } from 'node:path'
 import type { Plugin } from 'vite'
 
@@ -37,8 +38,17 @@ export function resumeWriteBackPlugin(options: ResumeWriteBackOptions = {}): Plu
       const resumeAbs = isAbsolute(resumePath)
         ? resumePath
         : resolve(server.config.root, resumePath)
-      server.middlewares.use(async (req, res, next) => {
+      // Connect middleware is void-returning: handing it an `async` function means
+      // any rejection (notably a request-stream error while reading the body, which
+      // is OUTSIDE the try/catch below) becomes an unhandled rejection that can take
+      // the dev server down. So the middleware itself is synchronous and the async
+      // work is funnelled through `next(error)`, connect's error channel.
+      server.middlewares.use((req, res, next) => {
         if (req.method !== 'POST' || req.url?.split('?')[0] !== endpoint) return next()
+        void readAndWrite(req, res).catch(next)
+      })
+
+      async function readAndWrite(req: IncomingMessage, res: ServerResponse): Promise<void> {
         let body = ''
         for await (const chunk of req) {
           body += chunk
@@ -72,7 +82,7 @@ export function resumeWriteBackPlugin(options: ResumeWriteBackOptions = {}): Plu
         } finally {
           setTimeout(() => server.watcher.add(resumeAbs), 250)
         }
-      })
+      }
     },
   }
 }

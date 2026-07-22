@@ -1,7 +1,7 @@
-import { fileURLToPath } from 'node:url'
 import { mdxRawPlugin } from '@atom63/resume/vite'
 import mdx from '@mdx-js/rollup'
 import react from '@vitejs/plugin-react'
+import { fileURLToPath } from 'node:url'
 import remarkFrontmatter from 'remark-frontmatter'
 import remarkGfm from 'remark-gfm'
 import remarkMdxFrontmatter from 'remark-mdx-frontmatter'
@@ -12,7 +12,7 @@ import { defineConfig } from 'vite'
 // `@template`) against the workspace @atom63/resume, so edits to the template
 // content, its token overrides, or the package styles hot-reload here.
 const templateSrc = fileURLToPath(
-  new URL('../../packages/create-resume/templates/resume/src', import.meta.url),
+  new URL('../../packages/create-resume/templates/resume/src', import.meta.url)
 )
 const resumePkgSrc = fileURLToPath(new URL('../../packages/resume/src', import.meta.url))
 const resumeEntry = fileURLToPath(new URL('../../packages/resume/src/index.ts', import.meta.url))

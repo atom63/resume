@@ -1,16 +1,16 @@
 import {
   PaginationReportContext,
-  resumeMdxComponents,
   ResumeFontFamilyContext,
+  resumeMdxComponents,
   ResumePageSizeContext,
   useResumeViewport,
 } from '@atom63/resume'
 import { MdxLivePreview } from '@atom63/resume/editor'
-import CvSource from './cv.mdx?raw'
-import ResumeSource from './resume.mdx?raw'
 import { ClipboardCheck, ClipboardCopy, Maximize2, Minus, Plus } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import CvSource from './cv.mdx?raw'
 import { ensureResumeDocument, readDraft, writeDraft } from './live-resume'
+import ResumeSource from './resume.mdx?raw'
 
 const DOCS = {
   resume: {
@@ -181,7 +181,7 @@ export function App() {
             <button
               aria-label="Fit resume to width"
               aria-pressed={isFitToWidth}
-              className={`resume-viewer-btn${isFitToWidth ? ' resume-viewer-btn-active' : ''}`}
+              className={`resume-viewer-btn${isFitToWidth ? 'resume-viewer-btn-active' : ''}`}
               onClick={handleFitToWidth}
               title="Fit to width"
               type="button"
@@ -310,7 +310,7 @@ function PageSizeSegment({ value, onChange }: { value: Paper; onChange: (next: P
       {(['letter', 'a4'] as const).map(opt => (
         <button
           aria-pressed={value === opt}
-          className={`resume-viewer-btn${value === opt ? ' resume-viewer-btn-active' : ''}`}
+          className={`resume-viewer-btn${value === opt ? 'resume-viewer-btn-active' : ''}`}
           key={opt}
           onClick={() => onChange(opt)}
           type="button"
@@ -328,7 +328,7 @@ function DocSegment({ value, onChange }: { value: DocKey; onChange: (next: DocKe
       {(Object.keys(DOCS) as DocKey[]).map(key => (
         <button
           aria-pressed={value === key}
-          className={`resume-viewer-btn${value === key ? ' resume-viewer-btn-active' : ''}`}
+          className={`resume-viewer-btn${value === key ? 'resume-viewer-btn-active' : ''}`}
           key={key}
           onClick={() => onChange(key)}
           type="button"

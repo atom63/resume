@@ -70,7 +70,7 @@
     "dev": "tsup --watch",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "lint": "biome check ."
+    "lint": "eslint . --cache --max-warnings 12"
   },
   "dependencies": {
     "@mdx-js/mdx": "^3.1.1",
@@ -89,9 +89,8 @@
     }
   },
   "devDependencies": {
-    "@atom63/biome-config": "workspace:*",
+    "@atom63/eslint-config": "workspace:*",
     "@atom63/tsconfig": "workspace:*",
-    "@biomejs/biome": "catalog:",
     "@testing-library/dom": "10.4.1",
     "@testing-library/jest-dom": "catalog:",
     "@testing-library/react": "catalog:",
@@ -99,6 +98,7 @@
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",
+    "eslint": "10.7.0",
     "jsdom": "catalog:",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",

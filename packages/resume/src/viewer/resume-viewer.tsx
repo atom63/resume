@@ -112,7 +112,11 @@ export function ResumeViewer({
           <button
             aria-label="Copy resume text"
             className="resume-viewer-btn"
-            onClick={handleCopyText}
+            // handleCopyText catches its own failures and reports via onError,
+            // so discarding the promise here is safe.
+            onClick={() => {
+              void handleCopyText()
+            }}
             title="Copy resume text"
             type="button"
           >

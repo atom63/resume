@@ -20,7 +20,7 @@ export const baseMdxComponents = {
   code: (props: React.HTMLAttributes<HTMLElement>) => <code {...props} />,
   pre: (props: React.HTMLAttributes<HTMLPreElement>) => <pre {...props} />,
   img: (props: React.ImgHTMLAttributes<HTMLImageElement>) => (
-    // biome-ignore lint/a11y/useAltText: alt is forwarded via spread props
+    // `alt` is supplied by the caller and forwarded via {...props}.
     <img {...props} />
   ),
 } as const
