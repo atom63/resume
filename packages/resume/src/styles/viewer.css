@@ -27,6 +27,9 @@
   --rv-primary-hover: oklch(0.28 0.012 264);
   --rv-primary-ink: oklch(0.98 0.001 264);
   --rv-radius: 0.4375rem;
+  --rv-control-radius: var(--rv-radius);
+  --rv-group-radius: calc(var(--rv-radius) + 0.125rem);
+  --rv-toolbar-radius: calc(var(--rv-radius) + 0.1875rem);
 
   display: flex;
   flex-direction: column;
@@ -64,7 +67,7 @@
   align-items: center;
   gap: 0.125rem;
   padding: 0.125rem;
-  border-radius: calc(var(--rv-radius) + 0.125rem);
+  border-radius: var(--rv-group-radius);
   background: var(--rv-hover);
 }
 
@@ -76,7 +79,7 @@
   min-width: 1.875rem;
   padding: 0 0.4375rem;
   border: 0;
-  border-radius: var(--rv-radius);
+  border-radius: var(--rv-control-radius);
   background: transparent;
   color: var(--rv-ink);
   font-size: 0.8125rem;
@@ -122,7 +125,7 @@
   height: 1.875rem;
   width: 2.875rem;
   border: 0;
-  border-radius: var(--rv-radius);
+  border-radius: var(--rv-control-radius);
   background: transparent;
   color: var(--rv-ink-muted);
   font-size: 0.8125rem;

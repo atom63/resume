@@ -12,7 +12,7 @@ import {
 // — NOT self-imported here, so a consumer's token overrides reliably win the
 // cascade instead of racing a re-injected copy of the package CSS.
 import type { ResumeViewerProps } from './resume-viewer.types'
-import { useIsMobile } from './use-is-mobile'
+import { useIsTouchInput } from './use-is-touch-input'
 import { useResumeViewport } from './use-resume-viewport'
 
 export function ResumeViewer({
@@ -28,7 +28,7 @@ export function ResumeViewer({
   toolbarStart,
   toolbarEnd,
 }: ResumeViewerProps) {
-  const isMobile = useIsMobile()
+  const isTouchInput = useIsTouchInput()
   const scrollRef = useRef<HTMLDivElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
   const mdxComponents = { ...resumeMdxComponents, ...components }
@@ -51,7 +51,7 @@ export function ResumeViewer({
   } = useResumeViewport({
     scrollRef,
     contentRef,
-    isMobile,
+    isTouchInput,
     isActive,
     pageSize,
     pdfFilename,
@@ -136,14 +136,14 @@ export function ResumeViewer({
       <div
         className={clsx(
           'resume-viewer-scroll',
-          isMobile ? 'resume-viewer-scroll-mobile' : 'resume-viewer-scroll-grab',
+          isTouchInput ? 'resume-viewer-scroll-mobile' : 'resume-viewer-scroll-grab',
           className
         )}
         ref={scrollRef}
       >
         <section
           aria-label={
-            isMobile
+            isTouchInput
               ? 'Resume preview. Drag with one finger to pan, pinch to zoom.'
               : 'Resume preview. Drag to pan, Ctrl+scroll to zoom.'
           }

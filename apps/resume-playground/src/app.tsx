@@ -36,21 +36,18 @@ function getLocalStorage() {
   return typeof window === 'undefined' ? undefined : window.localStorage
 }
 
-function useIsNarrow() {
-  const [isNarrow, setIsNarrow] = useState(false)
+function useIsTouchInput() {
+  const [isTouchInput, setIsTouchInput] = useState(false)
 
   useEffect(() => {
-    // Touch behavior (one-finger pan, pinch-zoom) is a pointer concern, not a
-    // width one — key it off a coarse primary pointer (phones/tablets), with a
-    // narrow-width fallback for phones that report otherwise.
-    const query = window.matchMedia('(pointer: coarse), (max-width: 640px)')
-    const update = () => setIsNarrow(query.matches)
+    const query = window.matchMedia('(pointer: coarse)')
+    const update = () => setIsTouchInput(query.matches)
     update()
     query.addEventListener('change', update)
     return () => query.removeEventListener('change', update)
   }, [])
 
-  return isNarrow
+  return isTouchInput
 }
 
 export function App() {
@@ -63,7 +60,7 @@ export function App() {
   const [compileError, setCompileError] = useState<Error | null>(null)
   const [copyStatus, setCopyStatus] = useState('Copy template')
   const [copyTextStatus, setCopyTextStatus] = useState('Copy text')
-  const isNarrow = useIsNarrow()
+  const isTouchInput = useIsTouchInput()
   const scrollRef = useRef<HTMLDivElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
   const {
@@ -84,7 +81,7 @@ export function App() {
   } = useResumeViewport({
     scrollRef,
     contentRef,
-    isMobile: isNarrow,
+    isMobile: isTouchInput,
     isActive: true,
     pageSize: paper,
     pdfFilename: doc.pdfFilename,
@@ -249,13 +246,13 @@ export function App() {
 
         <div
           className={`resume-viewer-scroll ${
-            isNarrow ? 'resume-viewer-scroll-mobile' : 'resume-viewer-scroll-grab'
+            isTouchInput ? 'resume-viewer-scroll-mobile' : 'resume-viewer-scroll-grab'
           }`}
           ref={scrollRef}
         >
           <section
             aria-label={
-              isNarrow
+              isTouchInput
                 ? 'Resume preview. Drag with one finger to pan, pinch to zoom.'
                 : 'Resume preview. Drag to pan, Ctrl+scroll to zoom.'
             }

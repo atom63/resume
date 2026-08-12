@@ -39,6 +39,7 @@ export { packIntoPages } from './pagination/pagination'
 export { ResumeViewer } from './viewer/resume-viewer'
 export type { ResumeViewerProps } from './viewer/resume-viewer.types'
 export { useIsMobile as useResumeIsMobile } from './viewer/use-is-mobile'
+export { useIsTouchInput as useResumeIsTouchInput } from './viewer/use-is-touch-input'
 // Headless viewport engine — for hosts that supply their own toolbar/chrome but
 // must reuse the zoom/pan/pinch/print logic (single source of truth).
 export {

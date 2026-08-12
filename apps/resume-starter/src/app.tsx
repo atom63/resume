@@ -3,13 +3,14 @@ import {
   ResumeFontFamilyContext,
   resumeMdxComponents,
   ResumePageSizeContext,
+  useResumeIsTouchInput,
   useResumeViewport,
 } from '@atom63/resume'
 import { MdxLivePreview } from '@atom63/resume/editor'
 import CvSource from '@template/cv.mdx?raw'
 import ResumeSource from '@template/resume.mdx?raw'
 import { ClipboardCheck, ClipboardCopy, Maximize2, Minus, Plus } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { ensureResumeDocument, readDraft, writeDraft } from './live-resume'
 
 const DOCS = {
@@ -36,23 +37,6 @@ function getLocalStorage() {
   return typeof window === 'undefined' ? undefined : window.localStorage
 }
 
-function useIsNarrow() {
-  const [isNarrow, setIsNarrow] = useState(false)
-
-  useEffect(() => {
-    // Touch behavior (one-finger pan, pinch-zoom) is a pointer concern, not a
-    // width one — key it off a coarse primary pointer (phones/tablets), with a
-    // narrow-width fallback for phones that report otherwise.
-    const query = window.matchMedia('(pointer: coarse), (max-width: 640px)')
-    const update = () => setIsNarrow(query.matches)
-    update()
-    query.addEventListener('change', update)
-    return () => query.removeEventListener('change', update)
-  }, [])
-
-  return isNarrow
-}
-
 export function App() {
   const [docKey, setDocKey] = useState<DocKey>('resume')
   const [paper, setPaper] = useState<Paper>('letter')
@@ -63,7 +47,7 @@ export function App() {
   const [compileError, setCompileError] = useState<Error | null>(null)
   const [copyStatus, setCopyStatus] = useState('Copy template')
   const [copyTextStatus, setCopyTextStatus] = useState('Copy text')
-  const isNarrow = useIsNarrow()
+  const isTouchInput = useResumeIsTouchInput()
   const scrollRef = useRef<HTMLDivElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
   const {
@@ -84,7 +68,7 @@ export function App() {
   } = useResumeViewport({
     scrollRef,
     contentRef,
-    isMobile: isNarrow,
+    isTouchInput,
     isActive: true,
     pageSize: paper,
     pdfFilename: doc.pdfFilename,
@@ -249,13 +233,13 @@ export function App() {
 
         <div
           className={`resume-viewer-scroll ${
-            isNarrow ? 'resume-viewer-scroll-mobile' : 'resume-viewer-scroll-grab'
+            isTouchInput ? 'resume-viewer-scroll-mobile' : 'resume-viewer-scroll-grab'
           }`}
           ref={scrollRef}
         >
           <section
             aria-label={
-              isNarrow
+              isTouchInput
                 ? 'Resume preview. Drag with one finger to pan, pinch to zoom.'
                 : 'Resume preview. Drag to pan, Ctrl+scroll to zoom.'
             }
