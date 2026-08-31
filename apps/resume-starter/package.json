@@ -1,7 +1,7 @@
 {
   "name": "@atom63/resume-starter",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "Live @atom63/resume chrome for editing MDX locally in the browser and exporting a PDF-ready preview. Not published.",
   "scripts": {
