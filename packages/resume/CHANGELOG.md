@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.6
+
+### Patch Changes
+
+- [#458](https://github.com/atom63/atom63-vite/pull/458) [`edbeaa3`](https://github.com/atom63/atom63-vite/commit/edbeaa33b9c73483b776a995b5a6b0d6571589d2) Thanks [@atom63](https://github.com/atom63)! - Accept Vite 8 in the optional `vite` peer range (`^5 || ^6 || ^7 || ^8`). Projects on Vite 8 no longer get an
+  unmet-peer warning when they install these packages.
+
 ## 0.2.5
 
 ### Patch Changes
