@@ -43,13 +43,13 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@clack/prompts": "^1.7.0"
+    "@clack/prompts": "^1.9.0"
   },
   "devDependencies": {
     "@atom63/eslint-config": "workspace:*",
     "@atom63/tsconfig": "workspace:*",
-    "@types/node": "^26.3.0",
-    "eslint": "10.7.0",
+    "@types/node": "^26.6.11",
+    "eslint": "10.15.0",
     "tsup": "^8.3.5",
     "typescript": "catalog:"
   }
