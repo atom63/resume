@@ -102,7 +102,7 @@
     "jsdom": "catalog:",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "tsup": "^8.3.5",
+    "tsup": "^9.0.0",
     "typescript": "catalog:",
     "vitest": "catalog:"
   }
