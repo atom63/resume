@@ -1,5 +1,16 @@
 # @atom63/resume-starter
 
+## 0.1.3
+
+### Patch Changes
+
+- [#1](https://github.com/atom63/resume/pull/1) [`f67d5fe`](https://github.com/atom63/resume/commit/f67d5feda274e3f33aca85f7eaa3aad6368b6b33) Thanks [@atom63](https://github.com/atom63)! - Bump minor and patch dependencies (lint and format, build, testing and React groups).
+
+- [#1](https://github.com/atom63/resume/pull/1) [`f67d5fe`](https://github.com/atom63/resume/commit/f67d5feda274e3f33aca85f7eaa3aad6368b6b33) Thanks [@atom63](https://github.com/atom63)! - Depend on `lucide-react@^1.88.0`, the version the Atom63 design system packages use, so an
+  install resolves a single copy of `lucide-react`.
+- Updated dependencies [[`f67d5fe`](https://github.com/atom63/resume/commit/f67d5feda274e3f33aca85f7eaa3aad6368b6b33), [`f67d5fe`](https://github.com/atom63/resume/commit/f67d5feda274e3f33aca85f7eaa3aad6368b6b33)]:
+  - @atom63/resume@0.2.7
+
 ## 0.1.2
 
 ### Patch Changes
