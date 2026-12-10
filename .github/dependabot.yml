@@ -8,6 +8,10 @@ updates:
     # and re-run its CI. Comment `@dependabot rebase` on a PR before merging it.
     rebase-strategy: 'disabled'
     open-pull-requests-limit: 8
+    ignore:
+      # typescript-eslint does not support TypeScript 7 yet (atom63/atom63-vite#565).
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major']
     groups:
       design-system:
         patterns: ['@atom63/*']
