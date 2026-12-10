@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+.vite/
+pnpm-lock.yaml
+
+# Scaffolding payload, not source: copied verbatim into a new project, which
+# formats it however it is configured.
+packages/create-resume/templates/
+
+# Prettier's markdown printer is not safe on MDX content (it escapes
+# expression comments and rewrites emphasis).
+*.md
+*.mdx

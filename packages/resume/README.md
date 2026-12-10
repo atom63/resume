@@ -1,12 +1,6 @@
 <!--
-  MAINTAINER / AGENT NOTE — this README lives in TWO places that are NOT auto-synced:
-    1. packages/resume/README.md (THIS file) — the npm package README and the
-       monorepo source of truth. Synced verbatim into the public mirror by
-       scripts/release-resume-public.sh (under packages/resume/).
-    2. github.com/atom63/resume → /README.md — the mirror's ROOT landing page,
-       a SEPARATE hand-maintained file that the sync script does NOT overwrite.
-  When you change the messaging here, update the mirror's landing README too.
-  See scripts/release-resume-public.sh (SYNC_PATHS note) for the full picture.
+  MAINTAINER / AGENT NOTE: this is the npm package README. The repository's root
+  README.md shares its pitch; when you change the messaging in one, change the other.
 -->
 
 # @atom63/resume

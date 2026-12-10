@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Standalone, deployable live playground for @atom63/resume — edit MDX in the browser (by hand or with an LLM) and export a print-ready PDF. Consumes the PUBLISHED package; excluded from the monorepo workspace and deployed from the public mirror.",
+  "description": "Standalone, deployable live playground for @atom63/resume — edit MDX in the browser (by hand or with an LLM) and export a print-ready PDF. Consumes the PUBLISHED package and is excluded from the workspace.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
