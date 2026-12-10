@@ -38,8 +38,10 @@ export interface UseResumeViewportOptions {
   scrollRef: RefObject<HTMLDivElement | null>
   /** Element holding the rendered page frames (the print/copy target). */
   contentRef: RefObject<HTMLDivElement | null>
-  /** Narrow-viewport flag — drives touch pan/pinch vs mouse drag. */
-  isMobile: boolean
+  /** Primary-input flag — drives touch pan/pinch vs mouse drag. */
+  isTouchInput?: boolean
+  /** @deprecated Use `isTouchInput`; viewport width is not an input modality. */
+  isMobile?: boolean
   /** Whether this viewport owns global print + keyboard shortcuts. */
   isActive: boolean
   /** Paper size driving the page dimensions + fit-to-width. Default 'letter'. */
@@ -84,6 +86,7 @@ export interface UseResumeViewport {
 export function useResumeViewport({
   scrollRef,
   contentRef,
+  isTouchInput,
   isMobile,
   isActive,
   pageSize = 'letter',
@@ -91,6 +94,7 @@ export function useResumeViewport({
   onCopy,
   onError,
 }: UseResumeViewportOptions): UseResumeViewport {
+  const usesTouchInput = isTouchInput ?? isMobile ?? false
   const geo = getPageGeometry(pageSize)
 
   // Keep the latest active state readable from global listeners (print/keyboard)
@@ -318,13 +322,13 @@ export function useResumeViewport({
     return () => globalThis.removeEventListener('keydown', handleKeyDown)
   }, [handleZoomIn, handleZoomOut, handleFitToWidth, handleActualSize, requestPrint])
 
-  // Click-and-drag panning (hand tool). Mobile uses touch pan + pinch-to-zoom.
+  // Click-and-drag panning (hand tool). Coarse primary input uses touch pan + pinch-to-zoom.
   useEffect(() => {
     const el = scrollRef.current
     if (!el) return
 
     const setPanActive = (active: boolean) => {
-      if (isMobile) {
+      if (usesTouchInput) {
         el.dataset.panActive = active ? '' : undefined
       }
     }
@@ -345,7 +349,7 @@ export function useResumeViewport({
         scrollY: el.scrollTop,
       }
       setPanActive(true)
-      if (!isMobile) {
+      if (!usesTouchInput) {
         el.classList.replace('resume-viewer-scroll-grab', 'resume-viewer-scroll-grabbing')
         el.classList.replace('cursor-grab', 'cursor-grabbing')
       }
@@ -357,7 +361,7 @@ export function useResumeViewport({
       if (!dragRef.current) return
       dragRef.current = null
       setPanActive(false)
-      if (!isMobile) {
+      if (!usesTouchInput) {
         el.classList.replace('resume-viewer-scroll-grabbing', 'resume-viewer-scroll-grab')
         el.classList.replace('cursor-grabbing', 'cursor-grab')
       }
@@ -375,7 +379,7 @@ export function useResumeViewport({
     }
 
     const onMouseDown = (e: MouseEvent) => {
-      if (isMobile || e.button !== 0) return
+      if (usesTouchInput || e.button !== 0) return
       if (isInteractivePanTarget(e.target)) return
 
       beginDrag(e.clientX, e.clientY)
@@ -383,12 +387,12 @@ export function useResumeViewport({
     }
 
     const onMouseMove = (e: MouseEvent) => {
-      if (isMobile) return
+      if (usesTouchInput) return
       moveDrag(e.clientX, e.clientY)
     }
 
     const onTouchStart = (e: TouchEvent) => {
-      if (!isMobile) return
+      if (!usesTouchInput) return
 
       if (e.touches.length === 2) {
         touchPanRef.current = null
@@ -417,7 +421,7 @@ export function useResumeViewport({
     }
 
     const onTouchMove = (e: TouchEvent) => {
-      if (!isMobile) return
+      if (!usesTouchInput) return
 
       if (pinchRef.current && e.touches.length === 2) {
         const distance = getTouchDistance(e.touches)
@@ -473,7 +477,7 @@ export function useResumeViewport({
     window.addEventListener('mousemove', onMouseMove)
     window.addEventListener('mouseup', endDrag)
 
-    if (isMobile) {
+    if (usesTouchInput) {
       el.addEventListener('touchstart', onTouchStart, { passive: true })
       el.addEventListener('touchmove', onTouchMove, { passive: false })
       el.addEventListener('touchend', endDrag)
@@ -485,14 +489,14 @@ export function useResumeViewport({
       window.removeEventListener('mousemove', onMouseMove)
       window.removeEventListener('mouseup', endDrag)
       delete el.dataset.panActive
-      if (isMobile) {
+      if (usesTouchInput) {
         el.removeEventListener('touchstart', onTouchStart)
         el.removeEventListener('touchmove', onTouchMove)
         el.removeEventListener('touchend', endDrag)
         el.removeEventListener('touchcancel', endDrag)
       }
     }
-  }, [isMobile, scrollRef])
+  }, [scrollRef, usesTouchInput])
 
   const handleCopyText = useCallback(async () => {
     const content = contentRef.current

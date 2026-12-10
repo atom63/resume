@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.app.json"
   },
   "dependencies": {
-    "@atom63/resume": "^0.1.0",
+    "@atom63/resume": "^0.2.1",
     "@mdx-js/react": "^3.1.1",
     "react": "^19.1.1",
     "react-dom": "^19.1.1"

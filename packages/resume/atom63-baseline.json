@@ -1,0 +1,11 @@
+{
+  "no-inline-style": {
+    "src/document/paginated-resume.tsx": 4,
+    "src/viewer/resume-viewer.tsx": 3
+  },
+  "no-raw-control": {
+    "src/document/components.tsx": 1,
+    "src/editor/resume-editor.tsx": 1,
+    "src/viewer/resume-viewer.tsx": 6
+  }
+}

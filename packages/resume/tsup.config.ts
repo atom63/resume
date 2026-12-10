@@ -7,6 +7,12 @@ export default defineConfig({
   dts: true,
   clean: true,
   sourcemap: true,
-  external: ['react', 'react-dom', 'vite', ...builtinModules, ...builtinModules.map(m => `node:${m}`)],
+  external: [
+    'react',
+    'react-dom',
+    'vite',
+    ...builtinModules,
+    ...builtinModules.map(m => `node:${m}`),
+  ],
   treeshake: true,
 })

@@ -22,8 +22,8 @@ body {
 [data-resume-document] {
   /* Font — a clean sans stack. Set to `inherit` to follow your app's font, or
      drop in any family (including a web font you load in index.html). */
-  --doc-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
+  --doc-font:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 
   /* Type — a slightly larger, more readable body than the 10px package default.
      Drop it to 10px to fit more on the page, or bump it for fewer words. */

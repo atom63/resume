@@ -38,19 +38,19 @@
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
-    "lint": "biome check .",
+    "lint": "eslint . --cache --max-warnings 2",
     "smoke": "pnpm build && node scripts/smoke-test.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@clack/prompts": "^0.11.0"
+    "@clack/prompts": "^1.9.0"
   },
   "devDependencies": {
-    "@atom63/biome-config": "workspace:*",
+    "@atom63/eslint-config": "workspace:*",
     "@atom63/tsconfig": "workspace:*",
-    "@biomejs/biome": "2.4.6",
-    "@types/node": "^24.5.1",
-    "tsup": "^8.3.5",
-    "typescript": "~5.8.3"
+    "@types/node": "^26.6.11",
+    "eslint": "10.16.0",
+    "tsup": "^9.0.0",
+    "typescript": "catalog:"
   }
 }

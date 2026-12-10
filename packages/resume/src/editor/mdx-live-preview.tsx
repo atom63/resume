@@ -9,7 +9,7 @@ import { Component as ReactComponent, useEffect, useRef, useState } from 'react'
 
 type MdxComponent = ComponentType<{ components?: Record<string, unknown> }>
 
-// biome-ignore lint/suspicious/noExplicitAny: @mdx-js/mdx evaluate is loaded dynamically
+// @mdx-js/mdx evaluate is loaded dynamically
 let evaluatePromise: Promise<any> | null = null
 function loadEvaluate() {
   if (!evaluatePromise) {
@@ -119,7 +119,7 @@ export interface MdxLivePreviewProps {
 export function MdxLivePreview({ source, components, onError }: MdxLivePreviewProps) {
   const { Component, error } = useMdxRuntime(source)
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: onError is a stable callback from the host
+  // `onError` is omitted from the deps on purpose: the host guarantees a stable callback.
   useEffect(() => {
     onError?.(error)
   }, [error])

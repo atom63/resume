@@ -1,0 +1,43 @@
+version: 2
+updates:
+  - package-ecosystem: 'npm'
+    directory: '/'
+    schedule:
+      interval: 'monthly'
+    # No automatic rebases: each merge would rebase every other open group PR
+    # and re-run its CI. Comment `@dependabot rebase` on a PR before merging it.
+    rebase-strategy: 'disabled'
+    open-pull-requests-limit: 8
+    groups:
+      design-system:
+        patterns: ['@atom63/*']
+        update-types: ['minor', 'patch']
+      lint-format:
+        patterns: ['eslint', 'eslint-*', '@eslint/*', 'typescript-eslint', 'globals', 'prettier']
+        update-types: ['minor', 'patch']
+      build-test:
+        patterns:
+          [
+            'vite',
+            '@vitejs/*',
+            'vitest',
+            'typescript',
+            'tsup',
+            'jsdom',
+            '@testing-library/*',
+            '@types/*',
+            '@changesets/*',
+          ]
+        update-types: ['minor', 'patch']
+      npm-minor-patch:
+        patterns: ['*']
+        update-types: ['minor', 'patch']
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'monthly'
+    rebase-strategy: 'disabled'
+    groups:
+      github-actions-minor-patch:
+        patterns: ['*']
+        update-types: ['minor', 'patch']

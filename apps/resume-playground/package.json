@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Standalone, deployable live playground for @atom63/resume — edit MDX in the browser (by hand or with an LLM) and export a print-ready PDF. Consumes the PUBLISHED package; excluded from the monorepo workspace and deployed from the public mirror.",
+  "description": "Standalone, deployable live playground for @atom63/resume — edit MDX in the browser (by hand or with an LLM) and export a print-ready PDF. Consumes the PUBLISHED package and is excluded from the workspace.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -13,19 +13,19 @@
   "dependencies": {
     "@atom63/resume": "^0.2.3",
     "@mdx-js/react": "^3.1.1",
-    "lucide-react": "^1.18.0",
-    "react": "^19.1.1",
-    "react-dom": "^19.1.1"
+    "lucide-react": "^1.88.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@mdx-js/rollup": "^3.1.1",
-    "@types/react": "^19.1.13",
-    "@types/react-dom": "^19.1.9",
-    "@vitejs/plugin-react": "^4.7.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "remark-frontmatter": "^5.0.0",
     "remark-gfm": "^4.0.1",
     "remark-mdx-frontmatter": "^5.2.0",
-    "typescript": "~5.8.3",
-    "vite": "^7.1.5"
+    "typescript": "~7.0.2",
+    "vite": "^8.4.1"
   }
 }

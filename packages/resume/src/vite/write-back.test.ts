@@ -41,7 +41,7 @@ test('write-back middleware restores the watcher and returns json when writing f
       statusCode: number
     },
     next: () => void
-  ) => Promise<void>
+  ) => void
   let middleware: Middleware | undefined
 
   const plugin = resumeWriteBackPlugin({ resumePath: 'resume.mdx' })
@@ -67,10 +67,15 @@ test('write-back middleware restores the watcher and returns json when writing f
   }
 
   let responseBody = ''
+  let resolveResponse: (() => void) | undefined
+  const responseEnded = new Promise<void>(resolve => {
+    resolveResponse = resolve
+  })
   const res = {
     statusCode: 200,
     end: vi.fn((body?: string) => {
       responseBody = body ?? ''
+      resolveResponse?.()
     }),
     setHeader: vi.fn(),
   }
@@ -82,8 +87,12 @@ test('write-back middleware restores the watcher and returns json when writing f
     },
   }
 
-  await expect(middleware(req, res, vi.fn())).resolves.toBeUndefined()
-  await vi.runOnlyPendingTimersAsync()
+  // Connect middleware is void-returning, so the handler is fire-and-forget.
+  // Once the response ends, the handler's synchronous finally block has queued
+  // the watcher-restoration timer and it is safe to advance fake time.
+  middleware(req, res, vi.fn())
+  await responseEnded
+  await vi.advanceTimersByTimeAsync(250)
   vi.useRealTimers()
 
   expect(watcher.unwatch).toHaveBeenCalledWith(join(dir, 'resume.mdx'))

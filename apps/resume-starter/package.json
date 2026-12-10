@@ -1,0 +1,33 @@
+{
+  "name": "@atom63/resume-starter",
+  "private": true,
+  "version": "0.1.2",
+  "type": "module",
+  "description": "Live @atom63/resume chrome for editing MDX locally in the browser and exporting a PDF-ready preview. Not published.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json"
+  },
+  "dependencies": {
+    "@atom63/resume": "workspace:*",
+    "@mdx-js/react": "^3.1.1",
+    "lucide-react": "^1.88.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@atom63/tsconfig": "workspace:*",
+    "@mdx-js/rollup": "^3.1.1",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "remark-frontmatter": "^5.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-mdx-frontmatter": "^6.0.0",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  }
+}

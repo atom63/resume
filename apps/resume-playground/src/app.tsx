@@ -1,16 +1,16 @@
 import {
   PaginationReportContext,
-  resumeMdxComponents,
   ResumeFontFamilyContext,
+  resumeMdxComponents,
   ResumePageSizeContext,
   useResumeViewport,
 } from '@atom63/resume'
 import { MdxLivePreview } from '@atom63/resume/editor'
-import CvSource from './cv.mdx?raw'
-import ResumeSource from './resume.mdx?raw'
 import { ClipboardCheck, ClipboardCopy, Maximize2, Minus, Plus } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import CvSource from './cv.mdx?raw'
 import { ensureResumeDocument, readDraft, writeDraft } from './live-resume'
+import ResumeSource from './resume.mdx?raw'
 
 const DOCS = {
   resume: {
@@ -36,21 +36,18 @@ function getLocalStorage() {
   return typeof window === 'undefined' ? undefined : window.localStorage
 }
 
-function useIsNarrow() {
-  const [isNarrow, setIsNarrow] = useState(false)
+function useIsTouchInput() {
+  const [isTouchInput, setIsTouchInput] = useState(false)
 
   useEffect(() => {
-    // Touch behavior (one-finger pan, pinch-zoom) is a pointer concern, not a
-    // width one — key it off a coarse primary pointer (phones/tablets), with a
-    // narrow-width fallback for phones that report otherwise.
-    const query = window.matchMedia('(pointer: coarse), (max-width: 640px)')
-    const update = () => setIsNarrow(query.matches)
+    const query = window.matchMedia('(pointer: coarse)')
+    const update = () => setIsTouchInput(query.matches)
     update()
     query.addEventListener('change', update)
     return () => query.removeEventListener('change', update)
   }, [])
 
-  return isNarrow
+  return isTouchInput
 }
 
 export function App() {
@@ -63,7 +60,7 @@ export function App() {
   const [compileError, setCompileError] = useState<Error | null>(null)
   const [copyStatus, setCopyStatus] = useState('Copy template')
   const [copyTextStatus, setCopyTextStatus] = useState('Copy text')
-  const isNarrow = useIsNarrow()
+  const isTouchInput = useIsTouchInput()
   const scrollRef = useRef<HTMLDivElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
   const {
@@ -84,7 +81,7 @@ export function App() {
   } = useResumeViewport({
     scrollRef,
     contentRef,
-    isMobile: isNarrow,
+    isMobile: isTouchInput,
     isActive: true,
     pageSize: paper,
     pdfFilename: doc.pdfFilename,
@@ -181,7 +178,7 @@ export function App() {
             <button
               aria-label="Fit resume to width"
               aria-pressed={isFitToWidth}
-              className={`resume-viewer-btn${isFitToWidth ? ' resume-viewer-btn-active' : ''}`}
+              className={`resume-viewer-btn${isFitToWidth ? 'resume-viewer-btn-active' : ''}`}
               onClick={handleFitToWidth}
               title="Fit to width"
               type="button"
@@ -249,13 +246,13 @@ export function App() {
 
         <div
           className={`resume-viewer-scroll ${
-            isNarrow ? 'resume-viewer-scroll-mobile' : 'resume-viewer-scroll-grab'
+            isTouchInput ? 'resume-viewer-scroll-mobile' : 'resume-viewer-scroll-grab'
           }`}
           ref={scrollRef}
         >
           <section
             aria-label={
-              isNarrow
+              isTouchInput
                 ? 'Resume preview. Drag with one finger to pan, pinch to zoom.'
                 : 'Resume preview. Drag to pan, Ctrl+scroll to zoom.'
             }
@@ -310,7 +307,7 @@ function PageSizeSegment({ value, onChange }: { value: Paper; onChange: (next: P
       {(['letter', 'a4'] as const).map(opt => (
         <button
           aria-pressed={value === opt}
-          className={`resume-viewer-btn${value === opt ? ' resume-viewer-btn-active' : ''}`}
+          className={`resume-viewer-btn${value === opt ? 'resume-viewer-btn-active' : ''}`}
           key={opt}
           onClick={() => onChange(opt)}
           type="button"
@@ -328,7 +325,7 @@ function DocSegment({ value, onChange }: { value: DocKey; onChange: (next: DocKe
       {(Object.keys(DOCS) as DocKey[]).map(key => (
         <button
           aria-pressed={value === key}
-          className={`resume-viewer-btn${value === key ? ' resume-viewer-btn-active' : ''}`}
+          className={`resume-viewer-btn${value === key ? 'resume-viewer-btn-active' : ''}`}
           key={key}
           onClick={() => onChange(key)}
           type="button"

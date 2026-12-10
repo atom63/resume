@@ -1,9 +1,9 @@
+import { cancel, confirm, intro, isCancel, log, outro, select, spinner, text } from '@clack/prompts'
 import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readdirSync } from 'node:fs'
 import { cp, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { cancel, confirm, intro, isCancel, log, outro, select, spinner, text } from '@clack/prompts'
 
 type PackageManager = 'npm' | 'pnpm' | 'yarn'
 
@@ -151,7 +151,7 @@ async function promptForOptions(options: CliOptions): Promise<Required<CliOption
       message: 'Project name',
       placeholder: 'my-resume',
       validate(value) {
-        return value.trim() ? undefined : 'Project name is required.'
+        return value?.trim() ? undefined : 'Project name is required.'
       },
     }))
 
@@ -306,4 +306,4 @@ async function main() {
 
 await main()
 
-export { parseArgs, packageNameFromProjectName }
+export { packageNameFromProjectName, parseArgs }

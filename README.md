@@ -1,10 +1,3 @@
-<!--
-  MAINTAINER / AGENT NOTE — this landing README is hand-maintained ONLY in the
-  mirror; scripts/release-resume-public.sh does NOT sync it. It shares messaging
-  with packages/resume/README.md (the npm README, which IS synced from the
-  monorepo). When you change the pitch in one, change it in the other too.
--->
-
 # @atom63/resume
 
 **A render utility for resumes and CVs — you bring the content (from any LLM or coding agent), it makes the paginated, ATS-friendly PDF.**
@@ -148,16 +141,28 @@ between them.
 
 ## Development
 
-This repo is a **generated mirror** of the toolchain, which is developed in the
-[atom63 monorepo](https://github.com/atom63/atom63-vite) (the OS63 desktop
-dogfoods the engine via a workspace link). Don't hand-edit the mirror — changes
-are synced from upstream. Issues and PRs are welcome here; fixes land upstream.
+This repository is the source of truth for `@atom63/resume` and `@atom63/create-resume`. Until
+December 2026 they were developed in the [atom63-vite](https://github.com/atom63/atom63-vite)
+monorepo; that history was carried over, each imported commit names its source in a
+`Source-Commit:` trailer, and `#123` references in those messages point to atom63-vite pull
+requests.
+
+| Path | What it is |
+| --- | --- |
+| `packages/resume` | `@atom63/resume`, the engine and viewer (npm) |
+| `packages/create-resume` | `@atom63/create-resume`, the `npm create` scaffolder (npm) |
+| `apps/resume-starter` | dev harness that hot-reloads the package source |
+| `apps/resume-playground` | [resume.atom63.io](https://resume.atom63.io/), built from the published package |
+| `config/` | shared ESLint presets, tsconfig bases and Vitest defaults |
 
 ```bash
 pnpm install
-pnpm -r build
-pnpm -r test
+pnpm build   # packages first, in dependency order
+pnpm check   # lint, typecheck, test, build
 ```
+
+Every change to a published package carries a changeset (`pnpm changeset`). Merging to `main`
+opens the "Version Packages" pull request; merging that publishes to npm.
 
 ## License
 
