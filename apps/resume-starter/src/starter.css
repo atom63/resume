@@ -29,6 +29,7 @@
   overflow: hidden;
   background: var(--rv-canvas);
   color: var(--rv-ink);
+  scrollbar-color: oklch(0.28 0.01 264 / 0.35) transparent;
   font:
     14px/1.45 ui-sans-serif,
     system-ui,
