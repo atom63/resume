@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.8
+
+### Patch Changes
+
+- [#6](https://github.com/atom63/resume/pull/6) [`dcb1111`](https://github.com/atom63/resume/commit/dcb1111d7283be8742025ab3673d5d5ded796f45) Thanks [@atom63](https://github.com/atom63)! - The viewer and the editor draw their scrollbars without a track, so Windows no longer shows a pale strip beside the page. The document, its pagination and the PDF are unchanged, and a host that styles its own scrollbars keeps them.
+
 ## 0.2.7
 
 ### Patch Changes
