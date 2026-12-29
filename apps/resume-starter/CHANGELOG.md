@@ -1,5 +1,12 @@
 # @atom63/resume-starter
 
+## 0.1.4
+
+### Patch Changes
+
+- Updated dependencies [[`dcb1111`](https://github.com/atom63/resume/commit/dcb1111d7283be8742025ab3673d5d5ded796f45)]:
+  - @atom63/resume@0.2.8
+
 ## 0.1.3
 
 ### Patch Changes
