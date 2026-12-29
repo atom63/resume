@@ -35,6 +35,8 @@
   flex-direction: column;
   height: 100%;
   overflow: hidden;
+  /* A thumb and no track. Inherited, so a host that styles its scrollbars itself wins. */
+  scrollbar-color: oklch(0.28 0.01 264 / 0.35) transparent;
 }
 
 .resume-viewer-toolbar {
