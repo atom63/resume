@@ -111,8 +111,8 @@ importers:
   config/eslint-config:
     dependencies:
       '@atom63/eslint-plugin':
-        specifier: 0.1.0-beta.5
-        version: 0.1.0-beta.5(typescript@5.9.3)
+        specifier: 0.1.0-beta.30
+        version: 0.1.0-beta.30(typescript@5.9.3)
       '@eslint/js':
         specifier: 10.0.1
         version: 10.0.1
@@ -133,7 +133,7 @@ importers:
         version: 17.15.0
       typescript-eslint:
         specifier: 8.74.0
-        version: 8.74.0(typescript@5.9.3)
+        version: 8.74.0(eslint@10.16.0)(typescript@5.9.3)
 
   config/tsconfig: {}
 
@@ -234,8 +234,8 @@ packages:
   '@adobe/css-tools@4.4.4':
     resolution: {integrity: sha512-Elp+iwUx5rN5+Y8xLt5/GRoG20WGoDCQ/1Fb+1LiGtvwbDavuSk0jhD/eZdckHAuzcDzccnkv+rEjyWfRx18gg==}
 
-  '@atom63/eslint-plugin@0.1.0-beta.5':
-    resolution: {integrity: sha512-nKpxpclBkETjkFtzsjbsDd87vu0rhn7qqB4T2v0FH0MuuJhB57O6r3vXCU+z5DJbV/x/+LemsDU0hR+BNfisZQ==}
+  '@atom63/eslint-plugin@0.1.0-beta.30':
+    resolution: {integrity: sha512-VzGcOwPHxSNyvgGtZ3Dqy83go9tGQgreMvVHzctvxcsUEmEJHiC5fOuE9l3fPvIV8cISHERuLEbcvkU8qYQuCw==}
     hasBin: true
     peerDependencies:
       eslint: '>=9'
@@ -3133,7 +3133,7 @@ snapshots:
 
   '@adobe/css-tools@4.4.4': {}
 
-  '@atom63/eslint-plugin@0.1.0-beta.5(typescript@5.9.3)':
+  '@atom63/eslint-plugin@0.1.0-beta.30(typescript@5.9.3)':
     dependencies:
       typescript: 5.9.3
 
@@ -3975,7 +3975,7 @@ snapshots:
       '@typescript-eslint/parser': 8.74.0(typescript@5.9.3)
       '@typescript-eslint/scope-manager': 8.74.0
       '@typescript-eslint/type-utils': 8.74.0(typescript@5.9.3)
-      '@typescript-eslint/utils': 8.74.0(typescript@5.9.3)
+      '@typescript-eslint/utils': 8.74.0(eslint@10.16.0)(typescript@5.9.3)
       '@typescript-eslint/visitor-keys': 8.74.0
       ignore: 7.0.6
       natural-compare: 1.4.0
@@ -4019,7 +4019,7 @@ snapshots:
     dependencies:
       '@typescript-eslint/types': 8.74.0
       '@typescript-eslint/typescript-estree': 8.74.0(typescript@5.9.3)
-      '@typescript-eslint/utils': 8.74.0(typescript@5.9.3)
+      '@typescript-eslint/utils': 8.74.0(eslint@10.16.0)(typescript@5.9.3)
       debug: 4.4.3
       ts-api-utils: 2.5.0(typescript@5.9.3)
       typescript: 5.9.3
@@ -4044,7 +4044,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@typescript-eslint/utils@8.74.0(typescript@5.9.3)':
+  '@typescript-eslint/utils@8.74.0(eslint@10.16.0)(typescript@5.9.3)':
     dependencies:
       '@eslint-community/eslint-utils': 4.9.1(eslint@10.16.0)
       '@typescript-eslint/scope-manager': 8.74.0
@@ -6222,12 +6222,12 @@ snapshots:
       possible-typed-array-names: 1.1.0
       reflect.getprototypeof: 1.0.10
 
-  typescript-eslint@8.74.0(typescript@5.9.3):
+  typescript-eslint@8.74.0(eslint@10.16.0)(typescript@5.9.3):
     dependencies:
       '@typescript-eslint/eslint-plugin': 8.74.0(@typescript-eslint/parser@8.74.0(typescript@5.9.3))(typescript@5.9.3)
       '@typescript-eslint/parser': 8.74.0(typescript@5.9.3)
       '@typescript-eslint/typescript-estree': 8.74.0(typescript@5.9.3)
-      '@typescript-eslint/utils': 8.74.0(typescript@5.9.3)
+      '@typescript-eslint/utils': 8.74.0(eslint@10.16.0)(typescript@5.9.3)
       typescript: 5.9.3
     transitivePeerDependencies:
       - '@typescript/native'
